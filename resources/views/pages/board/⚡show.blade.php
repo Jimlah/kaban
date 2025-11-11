@@ -24,6 +24,31 @@ new class extends Component
         $this->board->refresh();
         $this->board->load(['columns.cards']);
     }
+
+    public function sortColumn($columnId, $position)
+    {
+        $column = $this->board->columns()->findOrFail($columnId);
+        $oldPosition = $column->position;
+
+        if ($oldPosition === $position) {
+            return;
+        }
+
+        if ($position < $oldPosition) {
+            // Moving left - shift columns right
+            $this->board->columns()
+                ->whereBetween('position', [$position, $oldPosition - 1])
+                ->increment('position');
+        } else {
+            // Moving right - shift columns left
+            $this->board->columns()
+                ->whereBetween('position', [$oldPosition + 1, $position])
+                ->decrement('position');
+        }
+
+        $column->update(['position' => $position]);
+        $this->refreshBoard();
+    }
 };
 ?>
 
@@ -90,9 +115,9 @@ new class extends Component
             </div>
         @else
             <!-- Columns Container -->
-            <div class="flex gap-4 overflow-x-auto pb-4">
+            <div class="flex gap-4 overflow-x-auto pb-4" wire:sort="sortColumn">
                 @foreach($board->columns as $column)
-                    <div class="shrink-0 w-80">
+                    <div class="shrink-0 w-80" wire:sort:item="{{ $column->id }}" wire:key="column-{{ $column->id }}">
                         <!-- Column Header -->
                         <livewire:components.column-header :column="$column" :key="'column-'.$column->id" />
 
