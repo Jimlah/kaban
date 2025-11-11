@@ -60,6 +60,7 @@ new class extends Component
 
     <!-- Modal -->
     @if($showModal)
+        @teleport('body')
         <div
             class="fixed inset-0 z-50 overflow-y-auto animate-fadeIn"
             x-data
@@ -139,5 +140,6 @@ new class extends Component
                 </div>
             </div>
         </div>
+        @endteleport
     @endif
 </div>
