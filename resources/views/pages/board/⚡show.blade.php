@@ -14,6 +14,9 @@ new class extends Component
     }
 
     #[On('column-created')]
+    #[On('column-updated')]
+    #[On('column-deleted')]
+    #[On('card-created')]
     public function refreshBoard()
     {
         $this->board->refresh();
@@ -89,25 +92,7 @@ new class extends Component
                 @foreach($board->columns as $column)
                     <div class="shrink-0 w-80">
                         <!-- Column Header -->
-                        <div class="bg-white dark:bg-gray-800 rounded-t-lg border border-gray-200 dark:border-gray-700 p-4">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="font-semibold text-gray-900 dark:text-white">
-                                    {{ $column->name }}
-                                    <span class="ml-2 text-sm text-gray-500 dark:text-gray-400">({{ $column->cards->count() }})</span>
-                                </h3>
-                                <button class="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
-                                    </svg>
-                                </button>
-                            </div>
-                            <button class="w-full py-2 px-3 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 transition-colors flex items-center justify-center">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                                </svg>
-                                Add Card
-                            </button>
-                        </div>
+                        <livewire:components.column-header :column="$column" :key="'column-'.$column->id" />
 
                         <!-- Cards Container -->
                         <div class="bg-gray-50 dark:bg-gray-900/50 border-l border-r border-b border-gray-200 dark:border-gray-700 rounded-b-lg p-4 space-y-3 min-h-[200px]">

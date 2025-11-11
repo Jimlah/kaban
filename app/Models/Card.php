@@ -13,6 +13,7 @@ class Card extends Model
 
     protected $fillable = [
         'column_id',
+        'board_id',
         'user_id',
         'title',
         'description',
