@@ -7,6 +7,9 @@ use App\Models\Card;
 use Livewire\Attributes\Validate;
 use Prism\Prism\Facades\Prism;
 use Prism\Prism\Enums\Provider;
+use Prism\Prism\Schema\ObjectSchema;
+use Prism\Prism\Schema\ArraySchema;
+use Prism\Prism\Schema\StringSchema;
 
 new class extends Component
 {
@@ -35,52 +38,57 @@ new class extends Component
                 ->using(Provider::Ollama, 'gemma3:1b')
                 ->withSystemPrompt('You are a helpful assistant that creates kanban board structures. Generate a board with appropriate columns and cards based on the user\'s request.')
                 ->withPrompt("Create a kanban board structure for: {$this->prompt}. Include a board name, description, 3-5 columns with appropriate names, and 3-5 tasks/cards for each column with titles and descriptions.")
-                ->withSchema([
-                    'type' => 'object',
-                    'properties' => [
-                        'board_name' => [
-                            'type' => 'string',
-                            'description' => 'The name of the board',
-                        ],
-                        'board_description' => [
-                            'type' => 'string',
-                            'description' => 'A brief description of the board',
-                        ],
-                        'columns' => [
-                            'type' => 'array',
-                            'description' => 'List of columns for the board',
-                            'items' => [
-                                'type' => 'object',
-                                'properties' => [
-                                    'name' => [
-                                        'type' => 'string',
-                                        'description' => 'The name of the column',
-                                    ],
-                                    'cards' => [
-                                        'type' => 'array',
-                                        'description' => 'List of cards in this column',
-                                        'items' => [
-                                            'type' => 'object',
-                                            'properties' => [
-                                                'title' => [
-                                                    'type' => 'string',
-                                                    'description' => 'The title of the card',
+                ->withSchema(
+                    new ObjectSchema(
+                        name: 'board_structure',
+                        description: 'A kanban board structure with columns and cards',
+                        properties: [
+                            new StringSchema(
+                                name: 'board_name',
+                                description: 'The name of the board',
+                            ),
+                            new StringSchema(
+                                name: 'board_description',
+                                description: 'A brief description of the board',
+                            ),
+                            new ArraySchema(
+                                name: 'columns',
+                                description: 'List of columns for the board',
+                                items: new ObjectSchema(
+                                    name: 'column',
+                                    description: 'A column in the board',
+                                    properties: [
+                                        new StringSchema(
+                                            name: 'name',
+                                            description: 'The name of the column',
+                                        ),
+                                        new ArraySchema(
+                                            name: 'cards',
+                                            description: 'List of cards in this column',
+                                            items: new ObjectSchema(
+                                                name: 'card',
+                                                description: 'A card/task in the column',
+                                                properties: [
+                                                    new StringSchema(
+                                                        name: 'title',
+                                                        description: 'The title of the card',
+                                                    ),
+                                                    new StringSchema(
+                                                        name: 'description',
+                                                        description: 'A brief description of the card',
+                                                    ),
                                                 ],
-                                                'description' => [
-                                                    'type' => 'string',
-                                                    'description' => 'A brief description of the card',
-                                                ],
-                                            ],
-                                            'required' => ['title', 'description'],
-                                        ],
+                                                requiredFields: ['title', 'description'],
+                                            ),
+                                        ),
                                     ],
-                                ],
-                                'required' => ['name', 'cards'],
-                            ],
+                                    requiredFields: ['name', 'cards'],
+                                ),
+                            ),
                         ],
-                    ],
-                    'required' => ['board_name', 'board_description', 'columns'],
-                ])
+                        requiredFields: ['board_name', 'board_description', 'columns'],
+                    )
+                )
                 ->asStructured();
 
             $data = $response->structured;
