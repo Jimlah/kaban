@@ -117,7 +117,9 @@ new class extends Component
             <!-- Columns Container -->
             <div class="flex gap-4 overflow-x-auto pb-4" wire:sort="sortColumn">
                 @foreach($board->columns as $column)
-                    <livewire:components.column-item :column="$column" :key="'column-'.$column->id" wire:sort:item="{{ $column->id }}" />
+                    <div wire:sort:item="{{ $column->id }}" wire:key="column-wrapper-{{ $column->id }}">
+                        <livewire:components.column-item :column="$column" :key="'column-'.$column->id" />
+                    </div>
                 @endforeach
             </div>
         @endif
