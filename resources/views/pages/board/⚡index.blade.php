@@ -51,6 +51,25 @@ new class extends Component
             </div>
         @endif
 
+        <!-- Error Message -->
+        @if (session()->has('error'))
+            <div
+                x-data="{ show: true }"
+                x-show="show"
+                x-init="setTimeout(() => show = false, 5000)"
+                class="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl shadow-sm animate-fadeIn"
+            >
+                <div class="flex items-center">
+                    <div class="shrink-0">
+                        <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <p class="ml-3 text-sm font-medium text-red-800 dark:text-red-200">{{ session('error') }}</p>
+                </div>
+            </div>
+        @endif
+
         <!-- Header -->
         <div class="mb-8 animate-fadeIn">
             <div class="flex items-center justify-between">
@@ -60,7 +79,10 @@ new class extends Component
                     </h1>
                     <p class="mt-2 text-base text-slate-600 dark:text-slate-400">Manage and organize your kanban boards</p>
                 </div>
-                <livewire:components.create-board-button />
+                <div class="flex items-center gap-3">
+                    <livewire:components.ai-board-generator />
+                    <livewire:components.create-board-button />
+                </div>
             </div>
         </div>
 
@@ -76,7 +98,10 @@ new class extends Component
                 <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-md mx-auto">
                     Get started by creating your first kanban board to organize your tasks and workflow
                 </p>
-                <livewire:components.create-board-button />
+                <div class="flex items-center justify-center gap-3">
+                    <livewire:components.ai-board-generator />
+                    <livewire:components.create-board-button />
+                </div>
             </div>
         @else
             <!-- Boards Grid -->
