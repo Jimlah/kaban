@@ -94,6 +94,7 @@ new class extends Component
 
     <!-- Edit Modal -->
     @if($showEditModal)
+       @teleport('body')
         <div
             class="fixed inset-0 z-50 overflow-y-auto"
             x-data
@@ -207,5 +208,6 @@ new class extends Component
                 </div>
             </div>
         </div>
+       @endteleport
     @endif
 </div>
