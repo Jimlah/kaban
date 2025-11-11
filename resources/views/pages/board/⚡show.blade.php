@@ -49,6 +49,32 @@ new class extends Component
         $column->update(['position' => $position]);
         $this->refreshBoard();
     }
+
+    public function sortCard($cardId, $position)
+    {
+        $card = $this->board->cards()->findOrFail($cardId);
+        $oldPosition = $card->position;
+
+        if ($oldPosition === $position) {
+            return;
+        }
+
+        // Only reorder cards within the same column
+        if ($position < $oldPosition) {
+            // Moving up - shift cards down
+            $card->column->cards()
+                ->whereBetween('position', [$position, $oldPosition - 1])
+                ->increment('position');
+        } else {
+            // Moving down - shift cards up
+            $card->column->cards()
+                ->whereBetween('position', [$oldPosition + 1, $position])
+                ->decrement('position');
+        }
+
+        $card->update(['position' => $position]);
+        $this->refreshBoard();
+    }
 };
 ?>
 
@@ -122,9 +148,11 @@ new class extends Component
                         <livewire:components.column-header :column="$column" :key="'column-'.$column->id" />
 
                         <!-- Cards Container -->
-                        <div class="bg-gray-50 dark:bg-gray-900/50 border-l border-r border-b border-gray-200 dark:border-gray-700 rounded-b-lg p-4 space-y-3 min-h-[200px]">
+                        <div class="bg-gray-50 dark:bg-gray-900/50 border-l border-r border-b border-gray-200 dark:border-gray-700 rounded-b-lg p-4 space-y-3 min-h-[200px]" wire:sort="sortCard" wire:sort:group="cards">
                             @forelse($column->cards as $card)
-                                <livewire:components.card-item :card="$card" :key="'card-'.$card->id" />
+                                <div wire:sort:item="{{ $card->id }}" wire:key="card-{{ $card->id }}">
+                                    <livewire:components.card-item :card="$card" :key="'card-'.$card->id" />
+                                </div>
                             @empty
                                 <div class="text-center py-8 text-gray-500 dark:text-gray-400 text-sm">
                                     No cards yet

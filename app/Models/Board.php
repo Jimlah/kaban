@@ -27,4 +27,9 @@ class Board extends Model
     {
         return $this->hasMany(Column::class)->orderBy('position');
     }
+
+    public function cards(): HasMany
+    {
+        return $this->hasMany(Card::class)->orderBy('position');
+    }
 }
