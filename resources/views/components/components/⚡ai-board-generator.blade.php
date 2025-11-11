@@ -5,7 +5,8 @@ use App\Models\Board;
 use App\Models\Column;
 use App\Models\Card;
 use Livewire\Attributes\Validate;
-use EchoLabs\Prism\Prism;
+use Prism\Prism\Facades\Prism;
+use Prism\Prism\Enums\Provider;
 
 new class extends Component
 {
@@ -31,7 +32,7 @@ new class extends Component
 
             // Use Prism to generate board structure
             $response = Prism::structured()
-                ->using('anthropic', 'claude-3-5-sonnet-20241022')
+                ->using(Provider::Ollama, 'gemma3:1b')
                 ->withSystemPrompt('You are a helpful assistant that creates kanban board structures. Generate a board with appropriate columns and cards based on the user\'s request.')
                 ->withPrompt("Create a kanban board structure for: {$this->prompt}. Include a board name, description, 3-5 columns with appropriate names, and 3-5 tasks/cards for each column with titles and descriptions.")
                 ->withSchema([
