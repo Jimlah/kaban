@@ -58,7 +58,7 @@ new class extends Component
 
 <div class="min-h-screen">
     <!-- Header -->
-    <div class="sticky top-0 z-10 glass-effect border-b border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl">
+    <div class="sticky top-0 z-10 border-b border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl">
         <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">

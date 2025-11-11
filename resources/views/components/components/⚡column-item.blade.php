@@ -90,7 +90,7 @@ new class extends Component
 <div class="shrink-0 w-80">
     <!-- Column Header with Drag Handle -->
     <div class="relative">
-        <div wire:sort:handle class="absolute left-3 top-1/2 -translate-y-1/2 z-10 cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1.5 hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-lg transition-all">
+        <div wire:sort:handle class="absolute left-3 top-5 -translate-y-1/2 z-10 cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1.5 hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-lg transition-all">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
             </svg>

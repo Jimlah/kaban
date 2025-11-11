@@ -64,7 +64,7 @@ new class extends Component
 
 <div class="bg-white dark:bg-slate-800 rounded-t-2xl border border-slate-200/60 dark:border-slate-700/60 p-5 shadow-sm">
     <div class="flex items-center justify-between mb-4">
-        <h3 class="font-semibold text-slate-900 dark:text-white text-base pl-10">
+        <h3 class="font-semibold text-slate-900 dark:text-white text-base ">
             {{ $column->name }}
             <span class="ml-2 inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300">
                 {{ $column->cards->count() }}
