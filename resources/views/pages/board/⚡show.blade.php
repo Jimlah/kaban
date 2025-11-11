@@ -1,6 +1,7 @@
 <?php
 
 use Livewire\Component;
+use Livewire\Attributes\On;
 use App\Models\Board;
 
 new class extends Component
@@ -10,6 +11,13 @@ new class extends Component
     public function mount($id)
     {
         $this->board = Board::with(['columns.cards'])->findOrFail($id);
+    }
+
+    #[On('column-created')]
+    public function refreshBoard()
+    {
+        $this->board->refresh();
+        $this->board->load(['columns.cards']);
     }
 };
 ?>
@@ -39,18 +47,30 @@ new class extends Component
                         @endif
                     </div>
                 </div>
-                <button class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    Add Column
-                </button>
+                <livewire:components.add-column-button :board="$board" />
             </div>
         </div>
     </div>
 
     <!-- Board Content -->
     <div class="p-4 sm:p-6 lg:p-8">
+        <!-- Success Message -->
+        @if (session()->has('message'))
+            <div
+                x-data="{ show: true }"
+                x-show="show"
+                x-init="setTimeout(() => show = false, 3000)"
+                class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+            >
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 text-green-600 dark:text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <p class="text-sm font-medium text-green-800 dark:text-green-200">{{ session('message') }}</p>
+                </div>
+            </div>
+        @endif
+
         @if($board->columns->isEmpty())
             <!-- Empty State -->
             <div class="text-center py-16">
@@ -59,12 +79,9 @@ new class extends Component
                 </svg>
                 <h3 class="mt-4 text-xl font-medium text-gray-900 dark:text-white">No columns yet</h3>
                 <p class="mt-2 text-gray-600 dark:text-gray-400">Get started by creating your first column</p>
-                <button class="mt-6 inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition-colors">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    Create Your First Column
-                </button>
+                <div class="mt-6">
+                    <livewire:components.add-column-button :board="$board" />
+                </div>
             </div>
         @else
             <!-- Columns Container -->
