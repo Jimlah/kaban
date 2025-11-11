@@ -8,4 +8,79 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Modern Color Palette */
+    --color-primary-50: oklch(0.98 0.02 250);
+    --color-primary-100: oklch(0.95 0.04 250);
+    --color-primary-200: oklch(0.90 0.08 250);
+    --color-primary-300: oklch(0.82 0.12 250);
+    --color-primary-400: oklch(0.72 0.16 250);
+    --color-primary-500: oklch(0.62 0.20 250);
+    --color-primary-600: oklch(0.52 0.22 250);
+    --color-primary-700: oklch(0.42 0.20 250);
+    --color-primary-800: oklch(0.32 0.16 250);
+    --color-primary-900: oklch(0.22 0.12 250);
+
+    /* Modern Shadows */
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+    --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+    --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+    /* Modern Radius */
+    --radius-card: 0.75rem;
+    --radius-button: 0.5rem;
+    --radius-input: 0.5rem;
+}
+
+/* Custom Utilities */
+@layer utilities {
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.8);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .dark .glass-effect {
+        background: rgba(30, 30, 30, 0.8);
+    }
+
+    .card-hover {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-card-hover);
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideIn {
+    animation: slideIn 0.3s ease-out;
 }

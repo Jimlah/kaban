@@ -70,18 +70,24 @@ new class extends Component
 <div>
     <div
         wire:click="editCard"
-        class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer"
+        class="group bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-200/60 dark:border-slate-700/60 hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all duration-200 cursor-pointer card-hover"
     >
-        <h4 class="font-medium text-gray-900 dark:text-white mb-2">{{ $card->title }}</h4>
+        <h4 class="font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            {{ $card->title }}
+        </h4>
         @if($card->description)
-            <p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{{ $card->description }}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
+                {{ $card->description }}
+            </p>
         @endif
         @if($card->due_date)
-            <div class="mt-3 flex items-center text-xs text-gray-500 dark:text-gray-400">
-                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                </svg>
-                {{ $card->due_date->format('M d, Y') }}
+            <div class="flex items-center text-xs font-medium">
+                <div class="flex items-center px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+                    <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    {{ $card->due_date->format('M d, Y') }}
+                </div>
             </div>
         @endif
     </div>

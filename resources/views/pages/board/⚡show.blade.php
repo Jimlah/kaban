@@ -56,24 +56,24 @@ new class extends Component
     $title = $board->name;
 @endphp
 
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+<div class="min-h-screen">
     <!-- Header -->
-    <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+    <div class="sticky top-0 z-10 glass-effect border-b border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl">
         <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <a
                         href="{{ route('boards.index') }}"
-                        class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                        class="group p-2.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60 rounded-xl transition-all duration-200 hover:scale-105"
                     >
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
                     </a>
                     <div>
-                        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $board->name }}</h1>
+                        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{{ $board->name }}</h1>
                         @if($board->description)
-                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">{{ $board->description }}</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">{{ $board->description }}</p>
                         @endif
                     </div>
                 </div>
@@ -90,34 +90,38 @@ new class extends Component
                 x-data="{ show: true }"
                 x-show="show"
                 x-init="setTimeout(() => show = false, 3000)"
-                class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+                class="mb-6 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl shadow-sm animate-fadeIn"
             >
                 <div class="flex items-center">
-                    <svg class="w-5 h-5 text-green-600 dark:text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <p class="text-sm font-medium text-green-800 dark:text-green-200">{{ session('message') }}</p>
+                    <div class="shrink-0">
+                        <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <p class="ml-3 text-sm font-medium text-emerald-800 dark:text-emerald-200">{{ session('message') }}</p>
                 </div>
             </div>
         @endif
 
         @if($board->columns->isEmpty())
             <!-- Empty State -->
-            <div class="text-center py-16">
-                <svg class="mx-auto h-24 w-24 text-gray-400 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
-                </svg>
-                <h3 class="mt-4 text-xl font-medium text-gray-900 dark:text-white">No columns yet</h3>
-                <p class="mt-2 text-gray-600 dark:text-gray-400">Get started by creating your first column</p>
-                <div class="mt-6">
-                    <livewire:components.add-column-button :board="$board" />
+            <div class="text-center py-20 animate-fadeIn">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-linear-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 mb-6">
+                    <svg class="w-10 h-10 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                    </svg>
                 </div>
+                <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">No columns yet</h3>
+                <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-md mx-auto">
+                    Get started by creating your first column to organize your tasks
+                </p>
+                <livewire:components.add-column-button :board="$board" />
             </div>
         @else
             <!-- Columns Container -->
             <div class="flex gap-4 overflow-x-auto pb-4" wire:sort="sortColumn">
                 @foreach($board->columns as $column)
-                    <div wire:sort:item="{{ $column->id }}" wire:key="column-wrapper-{{ $column->id }}">
+                    <div wire:sort:item="{{ $column->id }}" wire:key="column-wrapper-{{ $column->id }}" class="animate-slideIn">
                         <livewire:components.column-item :column="$column" :key="'column-'.$column->id" />
                     </div>
                 @endforeach

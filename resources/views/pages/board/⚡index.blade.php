@@ -30,49 +30,57 @@ new class extends Component
     $title = 'Boards';
 @endphp
 
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Success Message -->
         @if (session()->has('message'))
             <div
                 x-data="{ show: true }"
                 x-show="show"
                 x-init="setTimeout(() => show = false, 3000)"
-                class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+                class="mb-6 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl shadow-sm animate-fadeIn"
             >
                 <div class="flex items-center">
-                    <svg class="w-5 h-5 text-green-600 dark:text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <p class="text-sm font-medium text-green-800 dark:text-green-200">{{ session('message') }}</p>
+                    <div class="shrink-0">
+                        <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <p class="ml-3 text-sm font-medium text-emerald-800 dark:text-emerald-200">{{ session('message') }}</p>
                 </div>
             </div>
         @endif
 
         <!-- Header -->
-        <div class="flex items-center justify-between mb-8">
-            <div>
-                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">My Boards</h1>
-                <p class="mt-2 text-gray-600 dark:text-gray-400">Manage and organize your kanban boards</p>
+        <div class="mb-8 animate-fadeIn">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl font-bold bg-linear-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+                        My Boards
+                    </h1>
+                    <p class="mt-2 text-base text-slate-600 dark:text-slate-400">Manage and organize your kanban boards</p>
+                </div>
+                <livewire:components.create-board-button />
             </div>
-            <livewire:components.create-board-button />
         </div>
 
         @if($boards->isEmpty())
             <!-- Empty State -->
-            <div class="text-center py-16">
-                <svg class="mx-auto h-24 w-24 text-gray-400 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                </svg>
-                <h3 class="mt-4 text-xl font-medium text-gray-900 dark:text-white">No boards yet</h3>
-                <p class="mt-2 text-gray-600 dark:text-gray-400">Get started by creating your first kanban board</p>
-                <div class="mt-6">
-                    <livewire:components.create-board-button />
+            <div class="text-center py-20 animate-fadeIn">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-linear-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 mb-6">
+                    <svg class="w-10 h-10 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
                 </div>
+                <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">No boards yet</h3>
+                <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-md mx-auto">
+                    Get started by creating your first kanban board to organize your tasks and workflow
+                </p>
+                <livewire:components.create-board-button />
             </div>
         @else
             <!-- Boards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fadeIn">
                 @foreach($boards as $board)
                     <livewire:components.board-card :board="$board" :key="$board->id" />
                 @endforeach
