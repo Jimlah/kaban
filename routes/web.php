@@ -7,3 +7,4 @@ Route::get('/', function () {
 });
 
 Route::livewire('/boards', 'pages::board.index')->name('boards.index');
+Route::livewire('/boards/{id}', 'pages::board.show')->name('boards.show');

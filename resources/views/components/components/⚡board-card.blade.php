@@ -149,7 +149,11 @@ new class extends Component
             </svg>
             <span>Updated {{ $board->updated_at->diffForHumans() }}</span>
         </div>
-        <a href="#" class="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300">
+        <a
+            href="{{ route('boards.show', $board->id) }}"
+            wire:navigate
+            class="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
+        >
             Open
             <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
