@@ -17,6 +17,8 @@ new class extends Component
     #[On('column-updated')]
     #[On('column-deleted')]
     #[On('card-created')]
+    #[On('card-updated')]
+    #[On('card-deleted')]
     public function refreshBoard()
     {
         $this->board->refresh();
@@ -97,20 +99,7 @@ new class extends Component
                         <!-- Cards Container -->
                         <div class="bg-gray-50 dark:bg-gray-900/50 border-l border-r border-b border-gray-200 dark:border-gray-700 rounded-b-lg p-4 space-y-3 min-h-[200px]">
                             @forelse($column->cards as $card)
-                                <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer">
-                                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">{{ $card->title }}</h4>
-                                    @if($card->description)
-                                        <p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{{ $card->description }}</p>
-                                    @endif
-                                    @if($card->due_date)
-                                        <div class="mt-3 flex items-center text-xs text-gray-500 dark:text-gray-400">
-                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                            </svg>
-                                            {{ $card->due_date->format('M d, Y') }}
-                                        </div>
-                                    @endif
-                                </div>
+                                <livewire:components.card-item :card="$card" :key="'card-'.$card->id" />
                             @empty
                                 <div class="text-center py-8 text-gray-500 dark:text-gray-400 text-sm">
                                     No cards yet
