@@ -16,6 +16,7 @@ new class extends Component
     #[On('card-created')]
     #[On('card-updated')]
     #[On('card-deleted')]
+    #[On('card-moved')]
     public function refreshColumn()
     {
         $this->column->refresh();
@@ -24,7 +25,43 @@ new class extends Component
 
     public function sortCard($cardId, $position)
     {
-        $card = $this->column->cards()->findOrFail($cardId);
+        $card = \App\Models\Card::findOrFail($cardId);
+
+        // Check if the card is being moved to a different column
+        if ($card->column_id != $this->column->id) {
+            $this->moveCardToColumn($card, $position);
+        } else {
+            $this->reorderCardInSameColumn($card, $position);
+        }
+    }
+
+    protected function moveCardToColumn($card, $position)
+    {
+        $oldColumnId = $card->column_id;
+        $oldPosition = $card->position;
+
+        // Shift cards down in the new column to make space
+        $this->column->cards()
+            ->where('position', '>=', $position)
+            ->increment('position');
+
+        // Update the card's column and position
+        $card->update([
+            'column_id' => $this->column->id,
+            'position' => $position,
+        ]);
+
+        // Shift cards up in the old column to fill the gap
+        \App\Models\Card::where('column_id', $oldColumnId)
+            ->where('position', '>', $oldPosition)
+            ->decrement('position');
+
+        // Dispatch event to refresh all columns
+        $this->dispatch('card-moved');
+    }
+
+    protected function reorderCardInSameColumn($card, $position)
+    {
         $oldPosition = $card->position;
 
         if ($oldPosition === $position) {
@@ -55,9 +92,14 @@ new class extends Component
     <livewire:components.column-header :column="$column" :key="'column-'.$column->id" />
 
     <!-- Cards Container -->
-    <div class="bg-gray-50 dark:bg-gray-900/50 border-l border-r border-b border-gray-200 dark:border-gray-700 rounded-b-lg p-4 space-y-3 min-h-[200px]" wire:sort="sortCard" wire:sort:group="cards">
+    <div
+        class="bg-gray-50 dark:bg-gray-900/50 border-l border-r border-b border-gray-200 dark:border-gray-700 rounded-b-lg p-4 space-y-3 min-h-[200px]"
+        wire:sort="sortCard"
+        wire:sort:group="board-cards"
+        data-column-id="{{ $column->id }}"
+    >
         @forelse($column->cards as $card)
-            <div wire:sort:item="{{ $card->id }}" wire:key="card-{{ $card->id }}">
+            <div wire:sort:item="{{ $card->id }}" wire:key="card-{{ $card->id }}" data-card-column-id="{{ $column->id }}">
                 <livewire:components.card-item :card="$card" :key="'card-'.$card->id" />
             </div>
         @empty
