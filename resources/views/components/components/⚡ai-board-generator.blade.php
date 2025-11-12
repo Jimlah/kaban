@@ -15,6 +15,7 @@ new class extends Component
 {
     public bool $showModal = false;
     public bool $generating = false;
+    public bool $generatingSample = false;
 
     #[Validate('required|string|min:10|max:1000')]
     public string $prompt = '';
@@ -22,6 +23,26 @@ new class extends Component
     public function openModal()
     {
         $this->showModal = true;
+    }
+
+    public function generateSamplePrompt()
+    {
+        $this->generatingSample = true;
+
+        try {
+            // Use AI to generate a creative board idea
+            $response = Prism::text()
+                ->using(Provider::Ollama, 'gemma3:1b')
+                ->withPrompt('Generate a creative and detailed kanban board idea. Include what the board is for, what columns it should have (3-5 columns), and what types of tasks it should include. Make it practical and useful. Keep it under 150 words. Examples: project management, event planning, content creation, personal goals, home improvement, business operations, etc. Be specific and creative.')
+                ->asText();
+
+            $this->prompt = $response->text;
+            $this->generatingSample = false;
+
+        } catch (\Exception $e) {
+            $this->generatingSample = false;
+            session()->flash('error', 'Failed to generate sample prompt: ' . $e->getMessage());
+        }
     }
 
     public function generate()
@@ -196,9 +217,30 @@ new class extends Component
                     <form wire:submit="generate" class="space-y-5">
                         <!-- Prompt Field -->
                         <div>
-                            <label for="prompt" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                                Describe Your Board <span class="text-red-500">*</span>
-                            </label>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="prompt" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                    Describe Your Board <span class="text-red-500">*</span>
+                                </label>
+                                <button
+                                    type="button"
+                                    wire:click="generateSamplePrompt"
+                                    class="inline-flex items-center px-3 py-1 text-xs font-medium text-violet-700 dark:text-violet-300 bg-violet-100 dark:bg-violet-900/30 hover:bg-violet-200 dark:hover:bg-violet-900/50 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                    :disabled="$wire.generating || $wire.generatingSample"
+                                >
+                                    @if($generatingSample)
+                                        <svg class="animate-spin w-3.5 h-3.5 mr-1.5" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        Generating...
+                                    @else
+                                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                        </svg>
+                                        Generate Sample
+                                    @endif
+                                </button>
+                            </div>
                             <textarea
                                 id="prompt"
                                 wire:model="prompt"
@@ -206,7 +248,7 @@ new class extends Component
                                 class="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-violet-500 focus:border-transparent bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 resize-none transition-all"
                                 placeholder="Example: Create a board for managing a software development project with columns for backlog, in progress, code review, testing, and done. Include tasks for user authentication, API development, and frontend design."
                                 autofocus
-                                :disabled="$wire.generating"
+                                :disabled="$wire.generating || $wire.generatingSample"
                             ></textarea>
                             @error('prompt')
                                 <p class="mt-2 text-sm text-red-600 dark:text-red-400 flex items-center">
